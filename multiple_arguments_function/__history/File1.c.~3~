@@ -1,0 +1,9 @@
+#include <stdio.h>
+#include <stdarg.h>
+
+enum Type { INT, CHAR, FLOAT };
+
+int main() {
+
+	return 0;
+}

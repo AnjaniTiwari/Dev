@@ -1,0 +1,1019 @@
+#include "Logging.h"
+
+static int			istart, istop, jstart, jstop, elapsedTime;
+static double		*portConnectRate5Sec, *portConnectRate30Sec, *portConnectRate3Min;
+static double		*portOpenoutRate5Sec, *portOpenoutRate30Sec, *portOpenoutRate3Min;
+static int			first5SecsElapsed, first30SecsElapsed, first3MinsElapsed;
+
+static void populateCallRatesBuffer(char*, double, double, double, double, double, double);
+
+extern int			RUN_DSPMONITORING;
+
+void UserInterfaceThread(void *pVoid)
+{
+  /*	int start, stop, i, callsStillOngoing;
+	messageLoggedToStdOut = 0;
+
+	if (CALLTYPE == IPCALLS)
+	{
+		start = 0;
+		stop = 1;
+	}
+	else if (TDMUSEALLPORTS)
+	{
+		start = 0;
+		stop = TDMPORTS;
+	}
+	else
+	{
+		start = TDMUSEPORTFIRST;
+		stop = TDMUSEPORTLAST+1;
+	}
+
+	acu_os_sleep(2000);
+
+	if (!strcmp(SPEECH_FUNCTION, "FAX") && SHOWERRCOUNTS)
+		memset(FaxErrorCounters, 0, sizeof(FaxErrorCounters));
+
+	while(1)
+	{	
+		acu_os_sleep(300);
+		UpdateUI();
+
+		if (iExit)
+		{
+			callsStillOngoing = 0;
+
+			for (i = start; i < stop && !callsStillOngoing; i++)
+			{
+				if (pPortData[i].calls_in_progress > 0)
+					callsStillOngoing = 1;
+			}
+
+			if (!callsStillOngoing) break;
+		}
+	}*/
+}
+
+
+int TingLogPrint(const char* format, va_list arglist)
+{
+  /*	static int				EnterOnce2 = 0;
+	static int				EntryCounter=0;
+	static int				CurrLogFile=0;
+	static FILE*			fp2;
+	char					*timeline;
+	char					buffer [1024];
+	char					LogFileName[270];
+	char					*p;
+
+#ifdef WIN32
+	struct _timeb			timebuffer;
+#else
+	struct timeb			timebuffer;
+#endif
+
+	if(!EnterOnce2)
+	{
+		EnterOnce2 = 1;
+
+		sprintf(LogFileName, "%s/ting.log", logDirName);
+		fp2 = fopen(LogFileName, "w+");
+	}
+    
+	acu_os_lock_critical_section(LOG_CS);
+	if(format[0]=='@') 
+	{
+		if(ROTATELOGS && ++EntryCounter == ROTATEAFTERENTRIES)
+		{
+			RotateLog(&CurrLogFile, &fp2, LogFileName, LOGTYPE_TING);
+			EntryCounter=0;
+		}
+
+#ifdef WIN32
+		_ftime( &timebuffer );
+#else
+		ftime( &timebuffer );
+#endif
+		timeline = ctime( & ( timebuffer.time ) );
+		fprintf(fp2, "\n[%.8s.%hu] ", timeline+11, timebuffer.millitm );
+
+		vsprintf(buffer, format, arglist);
+		p=(strstr(buffer, ":")+1);
+		fprintf(fp2, p);
+	}
+	else
+		vfprintf(fp2, format, arglist);
+
+	acu_os_unlock_critical_section(LOG_CS);
+	 */
+	return 0;
+}
+
+void LogPrint(int iLevel, char* File, int Line, char* format, ...)
+{
+/*#ifdef WIN32
+	struct _timeb			timebuffer;
+#else
+	struct timeb			timebuffer;
+#endif
+
+	char					*timeline;
+	char					LogFileName[270];
+	va_list					arglist;
+	char*					file;
+	static FILE*			fp;
+	static int				EnterOnce = 0;
+	static int				n=20;
+	static int				EntryCounter=0;
+	static int				CurrLogFile=0;
+
+	if(LOGTOFILE)
+	{
+		if(!EnterOnce)
+		{
+			sprintf(LogFileName, "%s/output.log", logDirName);
+			fp = fopen(LogFileName, "w+");
+
+			EnterOnce = 1;
+
+			acu_os_initialise_screen();
+			acu_os_clear_scr();
+		}	
+	}
+
+	if(iLevel <= LOGLEVEL)
+	{
+		acu_os_lock_critical_section(LOG_CS);
+		file = File + strlen(File);
+		while(((*file != '\\') && (*file != '/')) && (file > File))
+			file--;
+		
+#ifdef WIN32
+		_ftime( &timebuffer );
+		if ((*file == '\\') || (*file == '/'))
+			file++;
+#else
+		ftime( &timebuffer );
+#endif
+		timeline = ctime( & ( timebuffer.time ) );
+
+		va_start(arglist, format);
+
+		if(RUN_GUI)
+		{
+			if (iLevel < 2)
+			{
+				acu_os_set_cursor_pos(1,n++);
+				printf( "[%.8s.%hu]\t[%s:%d] \t", timeline+11, timebuffer.millitm, file, Line );
+				if(iLevel==1) printf("Error: ");
+				vprintf(format, arglist);						
+				printf("\n");
+				messageLoggedToStdOut = 1;
+			}
+		}
+		else
+		{
+			printf( "[%.8s.%hu]\t[%s:%d] \t", timeline+11, timebuffer.millitm, file, Line );
+			if(iLevel==1) printf("Error: ");
+			vprintf(format, arglist);
+			printf("\n");
+		}
+	
+		if(LOGTOFILE)
+		{
+			va_end(arglist);
+			va_start(arglist, format);
+
+			if(ROTATELOGS && ++EntryCounter == ROTATEAFTERENTRIES)
+			{
+				RotateLog(&CurrLogFile, &fp, LogFileName, LOGTYPE_OUTPUT);
+				EntryCounter=0;
+			}
+
+			fprintf(fp, "[%.8s.%hu]\t[%s:%d] \t", timeline+11, timebuffer.millitm, file, Line );
+
+			if(iLevel==1) fprintf(fp, "Error: ");
+			vfprintf(fp, format, arglist);
+			fprintf(fp, "\n");
+			fflush(fp);
+		}
+
+		va_end(arglist);
+		fflush(stdout);
+		acu_os_unlock_critical_section(LOG_CS);
+	} */
+
+}
+
+void CDRLogPrint(CALL_DATA *CallData)
+{
+  /*	static FILE*	fp_cdr;
+	static int		EnterOnce = 0;
+	static int		EntryCounter = 0;
+	static int		CurrLogFile=0;
+	char			LogFileName[270];
+	char			cdr[210];
+	struct tm*		callStartTime;
+	struct tm*		callConnectTime;
+	struct tm*		callEndTime;
+	struct tm*		faxStartTime;
+	struct tm*		faxEndTime;
+	int				callDur, faxDur, callDurHours, faxDurHours, callDurMins, faxDurMins, callDurSecs, faxDurSecs;
+	int				charsWritten = 0;
+	char			faxSuccess[8];
+
+	if (!EnterOnce)
+	{
+		acu_os_lock_critical_section(CDR_LOG_CS);
+
+		EnterOnce = 1;
+		sprintf(LogFileName, "%s/cdr.log", logDirName);
+		if (fp_cdr == NULL)
+		{
+			fp_cdr = fopen(LogFileName, "w+");
+			if (fp_cdr == NULL)
+			{
+				LogPrint(LOG_SYS, "CDRLogPrint: Failed to open cdr log file");
+				EXIT();
+			}
+		}
+
+		acu_os_unlock_critical_section(CDR_LOG_CS);
+	}
+
+	if (CallData->callStartTime != -1)
+	{
+		acu_os_lock_critical_section(CDR_LOG_CS);
+		if(ROTATELOGS && ++EntryCounter == ROTATEAFTERENTRIES)
+		{
+			RotateLog(&CurrLogFile, &fp_cdr, LogFileName, LOGTYPE_CDR);
+			EntryCounter = 0;
+		}
+		acu_os_unlock_critical_section(CDR_LOG_CS);
+
+		callStartTime = localtime(&CallData->callStartTime);
+
+		charsWritten = sprintf(cdr, "\"%03d:%04d\",\"%08x\",\"%s\",\"%s\",\"%02d/%02d/%d\",\"%02d:%02d:%02d\"", CallData->port, CallData->ts, CallData->handle, CallData->ani, CallData->dnis, 
+                               callStartTime->tm_mday, callStartTime->tm_mon + 1, callStartTime->tm_year + 1900,
+                               callStartTime->tm_hour, callStartTime->tm_min, callStartTime->tm_sec);
+
+		if (CallData->callConnectTime != -1)
+		{
+			callConnectTime = localtime(&CallData->callConnectTime);
+			charsWritten += sprintf(cdr + charsWritten, ",\"%02d:%02d:%02d\"", callConnectTime->tm_hour, callConnectTime->tm_min, callConnectTime->tm_sec);
+		}
+		else
+		{
+			charsWritten += sprintf(cdr + charsWritten, ",\"--:--:--\"");
+		}
+
+		callEndTime = localtime(&CallData->callEndTime);
+		charsWritten += sprintf(cdr + charsWritten, ",\"%02d:%02d:%02d\"", callEndTime->tm_hour, callEndTime->tm_min, callEndTime->tm_sec);
+
+		if (CallData->callConnectTime != -1)
+		{
+			callDur = (int)difftime(CallData->callEndTime, CallData->callConnectTime);
+			callDurHours = callDur / 3600;
+			callDurMins = (callDur - callDurHours * 3600) / 60;
+			callDurSecs = callDur - callDurHours * 3600 - callDurMins * 60;
+
+			charsWritten += sprintf(cdr + charsWritten, ",\"%02d:%02d:%02d\"", callDurHours, callDurMins, callDurSecs);
+		}
+		else
+		{
+			charsWritten += sprintf(cdr + charsWritten, ",\"00:00:00\"");
+		}
+
+		if (RUNSPEECH)
+			charsWritten += sprintf(cdr + charsWritten, ",\"%s\"", SPEECH_FUNCTION);
+		else
+			charsWritten += sprintf(cdr + charsWritten, ",\"NO_MEDIA\"");
+
+		// Remote media address relevant for Extended SIP calls only
+		if (CALLTYPE == IPCALLS && SIPUSEEXTENDEDSIP)
+		{
+			if (!strcmp(SPEECH_FUNCTION, "FAX") && strlen(CallData->Remote_T38_Address))
+				charsWritten += sprintf(cdr + charsWritten, ",\"%s\"", CallData->Remote_T38_Address);
+			else if (strlen(CallData->Remote_RTP_Address))
+				charsWritten += sprintf(cdr + charsWritten, ",\"%s\"", CallData->Remote_RTP_Address);
+		}
+		
+		acu_os_lock_critical_section(CallData->CS);
+
+		if (!strcmp(SPEECH_FUNCTION, "FAX") && CallData->faxStarted)
+		{
+			acu_os_unlock_critical_section(CallData->CS);
+
+			faxStartTime = localtime(&CallData->faxStartTime);
+			charsWritten += sprintf(cdr + charsWritten, ",\"%02d:%02d:%02d\"", faxStartTime->tm_hour, faxStartTime->tm_min, faxStartTime->tm_sec);
+
+			faxEndTime = localtime(&CallData->faxEndTime);
+			faxDur = (int)difftime(CallData->faxEndTime, CallData->faxStartTime);
+			faxDurHours = faxDur / 3600;
+			faxDurMins = (faxDur - faxDurHours * 3600) / 60;
+			faxDurSecs = faxDur - faxDurHours * 3600 - faxDurMins * 60;
+
+			if (kSMFaxDCNNormal == CallData->faxRtnCode)
+				strcpy(faxSuccess, "S");
+			else
+				sprintf(faxSuccess, "F:%d", CallData->faxRtnCode);
+
+			charsWritten += sprintf(cdr + charsWritten, ",\"%02d:%02d:%02d\",\"%02d:%02d:%02d\",\"%s\"", faxEndTime->tm_hour, faxEndTime->tm_min, 
+									faxEndTime->tm_sec, faxDurHours, faxDurMins, faxDurSecs, faxSuccess);
+
+			if (CallData->faxNegotiationSucceeded)
+			{
+				switch (CallData->faxNegotiatedModem)
+				{
+					case MODEM_V34:
+						sprintf(cdr + charsWritten, ",\"v34\",\"%d\"", CallData->faxNegotiatedDataRate);
+						break;
+					case MODEM_V17:
+						sprintf(cdr + charsWritten, ",\"v17\",\"%d\"", CallData->faxNegotiatedDataRate);
+						break;
+					case MODEM_V29:
+						sprintf(cdr + charsWritten, ",\"v29\",\"%d\"", CallData->faxNegotiatedDataRate);
+						break;
+					case MODEM_V27:
+						sprintf(cdr + charsWritten, ",\"v27\",\"%d\"", CallData->faxNegotiatedDataRate);
+						break;
+				}
+			}
+		}
+		else
+		{
+			acu_os_unlock_critical_section(CallData->CS);
+		}
+
+		strcat(cdr, "\n");
+
+		acu_os_lock_critical_section(CDR_LOG_CS);
+		fprintf(fp_cdr, cdr);
+		fflush(fp_cdr);
+		acu_os_unlock_critical_section(CDR_LOG_CS);
+	}  */
+}
+
+void RotateLog(int *currLogFile, FILE** filePtr, char *logFile, int logType)
+{
+  /*	int charsWritten;
+
+	switch (logType)
+	{
+		case LOGTYPE_OUTPUT:
+			charsWritten = sprintf(logFile, "%s/output", logDirName);
+			break;
+		case LOGTYPE_TING:
+			charsWritten = sprintf(logFile, "%s/ting", logDirName);
+			break;
+		case LOGTYPE_CDR:
+			charsWritten = sprintf(logFile, "%s/cdr", logDirName);
+			break;
+	}
+
+	fclose(*filePtr);
+	++*currLogFile;
+	*currLogFile %= ROTATEBACKLOG;
+
+	if (*currLogFile > 0)
+		sprintf(logFile + charsWritten, "_%d", *currLogFile);
+
+	strcat(logFile, ".log");
+	*filePtr = fopen(logFile, "w+");
+	if (*filePtr == NULL)
+	{
+		LogPrint(LOG_SYS, "RotateLog: Failed to open log file %s", logFile);
+		EXIT();
+	} */
+}
+
+void UpdateUI()
+{
+  /*	static int		**portConnectsAtEach5SecInterval, **portOpenoutsAtEach5SecInterval;
+	static int		EnterOnce = 0, ratesDone = 0, prev5SecIndex = 0, prev30SecIndex = 0, prev3MinIndex = 0;
+	static char		prevGUIPage = 'd';
+	int				h, m, s, i, j;
+	char			GUIPage;
+	
+	if(!EnterOnce)
+	{
+		int numPorts;
+		first5SecsElapsed = first30SecsElapsed = first3MinsElapsed = 0;
+
+		if(CALLTYPE == TDMCALLS)
+		{
+			numPorts = TDMPORTS;
+			if(TDMUSEALLPORTS)	{istart=0; istop=TDMPORTS;}
+			else 				{istart=TDMUSEPORTFIRST; istop = TDMUSEPORTLAST + 1;}
+			jstart = 0; 
+			jstop = TDMNUMCALLSPERPORT;
+		}
+		else if(CALLTYPE == IPCALLS)
+		{
+			numPorts = 1;
+			istart=0; istop=1; jstart=0;
+			jstop = SIPNUMCALLSPERDSP * iModCount;
+		}
+
+		portConnectRate5Sec = (double*)calloc(numPorts, sizeof(double));
+		portConnectRate30Sec = (double*)calloc(numPorts, sizeof(double));
+		portConnectRate3Min = (double*)calloc(numPorts, sizeof(double));
+		memset(portConnectRate5Sec, 0, sizeof(double) * numPorts);
+		memset(portConnectRate30Sec, 0, sizeof(double) * numPorts);
+		memset(portConnectRate3Min, 0, sizeof(double) * numPorts);
+
+		portConnectsAtEach5SecInterval = (int**)calloc(numPorts, sizeof(int*));
+		for (i = 0; i < numPorts; i++)
+		{
+			portConnectsAtEach5SecInterval[i] = (int*)calloc(36, sizeof(int));
+			memset(portConnectsAtEach5SecInterval[i], 0, sizeof(int) * 36);
+		}
+			
+		if (CALLDIRECTION == OUTBOUND)
+		{
+			portOpenoutRate5Sec = (double*)calloc(numPorts, sizeof(double));
+			portOpenoutRate30Sec = (double*)calloc(numPorts, sizeof(double));
+			portOpenoutRate3Min = (double*)calloc(numPorts, sizeof(double));
+			memset(portOpenoutRate5Sec, 0, sizeof(double) * numPorts);
+			memset(portOpenoutRate30Sec, 0, sizeof(double) * numPorts);
+			memset(portOpenoutRate3Min, 0, sizeof(double) * numPorts);
+
+			portOpenoutsAtEach5SecInterval = (int**)calloc(numPorts, sizeof(int*));
+			for (i = 0; i < numPorts; i++)
+			{
+				portOpenoutsAtEach5SecInterval[i] = (int*)calloc(36, sizeof(int));
+				memset(portOpenoutsAtEach5SecInterval[i], 0, sizeof(int) * 36);
+			}
+		}
+
+		EnterOnce++;
+
+		acu_os_initialise_screen();
+		acu_os_clear_scr();
+	}
+
+	GUIPage = currentGUIPage;
+
+	// Clear screen only to clean up log error/sys messages, or when page is changed
+	if (messageLoggedToStdOut || prevGUIPage != GUIPage)
+	{
+		acu_os_clear_scr();
+		messageLoggedToStdOut = 0;
+	}
+
+	acu_os_printf_at(1,1,"LOADTESTER V1.8.0");
+
+	elapsedTime = (int) difftime(time(NULL), startTime);
+
+	// Call rates calculated every 5, 30 and 180 seconds.  Since all are multiples of 5, they are updated simultaneously.
+	if (elapsedTime % 5 != 0)
+	{
+		// This flag ensures rates are updated only once every 5 seconds, as UpdateUI may be called more than once per second.
+		ratesDone = 0;
+	}
+	else if (!ratesDone)
+	{
+		int portConnectsCurrent = 0, portOpenoutsCurrent = 0;
+		ratesDone = 1;
+
+		if (!first5SecsElapsed)
+			first5SecsElapsed = 1;
+
+		if (elapsedTime % 30 == 0 && !first30SecsElapsed)
+			first30SecsElapsed = 1;
+			
+		if (elapsedTime % 180 == 0 && !first3MinsElapsed)
+			first3MinsElapsed = 1;
+
+		for(i=istart; i<istop; i++)
+		{
+			for(j=jstart; j<jstop; j++)
+			{
+				if (CALLDIRECTION==INBOUND)
+					portConnectsCurrent += pPortData[i].pBChanDataIN[j].nConnects;
+				else
+				{
+					portConnectsCurrent += pPortData[i].pBChanDataOUT[j].nConnects;
+					portOpenoutsCurrent += pPortData[i].pBChanDataOUT[j].nOpenouts;
+				}
+			}
+
+			portConnectRate5Sec[i] = (double)(portConnectsCurrent - portConnectsAtEach5SecInterval[i][prev5SecIndex]) / 5;
+
+			if(CALLDIRECTION==OUTBOUND)
+				portOpenoutRate5Sec[i] = (double)(portOpenoutsCurrent - portOpenoutsAtEach5SecInterval[i][prev5SecIndex]) / 5;
+
+			if (first30SecsElapsed)
+			{
+				portConnectRate30Sec[i] = (double)(portConnectsCurrent - portConnectsAtEach5SecInterval[i][prev30SecIndex]) / 30;
+
+				if(CALLDIRECTION==OUTBOUND)
+					portOpenoutRate30Sec[i] = (double)(portOpenoutsCurrent - portOpenoutsAtEach5SecInterval[i][prev30SecIndex]) / 30;
+			}
+
+			if (first3MinsElapsed)
+			{
+				portConnectRate3Min[i] = (double)(portConnectsCurrent - portConnectsAtEach5SecInterval[i][prev3MinIndex]) / 180;
+
+				if(CALLDIRECTION==OUTBOUND)
+					portOpenoutRate3Min[i] = (double)(portOpenoutsCurrent - portOpenoutsAtEach5SecInterval[i][prev3MinIndex]) / 180;
+			}
+
+			portConnectsAtEach5SecInterval[i][(prev5SecIndex + 1) % 36] = portConnectsCurrent;
+			portConnectsCurrent = 0;
+			if(CALLDIRECTION==OUTBOUND)
+			{
+				portOpenoutsAtEach5SecInterval[i][(prev5SecIndex + 1) % 36] = portOpenoutsCurrent;
+				portOpenoutsCurrent = 0;
+			}
+		}
+
+		prev5SecIndex++; prev5SecIndex %= 36; 
+
+		if (first30SecsElapsed)
+		{
+			prev30SecIndex++; prev30SecIndex %= 36; 
+		}
+		
+		if (first3MinsElapsed)
+		{
+			prev3MinIndex++; prev3MinIndex %= 36;
+		}
+	}
+
+	h = elapsedTime / 3600;
+	m = (elapsedTime - h * 3600) / 60;
+	s = elapsedTime - h * 3600 - m * 60;
+
+	acu_os_printf_at(1, 3, "Elapsed time: %4d:%02d:%02d", h, m, s);
+
+	switch (GUIPage)
+	{
+	case 'd':
+		showChannelDisplayPage();
+		break;
+	case 'm':
+		showCommandMenuPage();
+		break;
+	case 's':
+		showCallStatsPage();
+		break;
+	}
+
+	prevGUIPage = GUIPage; */
+}
+
+void showChannelDisplayPage()
+{
+  /*	int				nConnectsTotal, nConnectsPort, nOpenoutsTotal, nOpenoutsPort, nWait, nConnected, i, j, k;
+	int				count = 0, n = 0, x = USEDSPFIRST;
+	char			ch, cTempBuffer[100], portRatesBuffer[45];
+	CALL_DATA*		CallData;
+	double			connectRateTotal5Sec = 0.0, connectRateTotal30Sec = 0.0, connectRateTotal3Min = 0.0;
+	double			openoutRateTotal5Sec = 0.0, openoutRateTotal30Sec = 0.0, openoutRateTotal3Min = 0.0;
+	const char*		p;
+	static int		enteronce = 0;
+	static char*	cBuffer;
+
+	nConnectsTotal = nConnectsPort = nOpenoutsTotal = nOpenoutsPort = nWait = nConnected = 0;
+
+	if (!enteronce)
+	{
+		cBuffer = (char*)calloc(jstop + 1, sizeof(char));
+		enteronce = 1;
+	}
+
+	acu_os_printf_at(1, 5, "Press 'm' to change to command menu page");
+	acu_os_printf_at(1, 7, "CHANNEL DISPLAY");
+
+	if (CALLTYPE == TDMCALLS)
+	{
+		acu_os_printf_at(12 + TDMNUMCALLSPERPORT, 8, "CALL EVENT RATES (EVENTS/SECOND)");
+		acu_os_printf_at(12 + TDMNUMCALLSPERPORT, 9, "Connect");
+
+		if (CALLDIRECTION == OUTBOUND)
+			acu_os_printf_at(33 + TDMNUMCALLSPERPORT, 9, "Openout");
+
+		acu_os_printf_at(12 + TDMNUMCALLSPERPORT, 10, "5s     30s    3m");
+		if (CALLDIRECTION == OUTBOUND)
+			acu_os_printf_at(33 + TDMNUMCALLSPERPORT, 10, "5s     30s    3m");
+	}
+
+	for(i=istart; i<istop; i++)
+	{
+		for(j=jstart, k=0; j<jstop; j++)
+		{
+			if(CALLDIRECTION==OUTBOUND)
+				CallData = &pPortData[i].pBChanDataOUT[j];
+			else
+				CallData = &pPortData[i].pBChanDataIN[j];
+
+			ch = GetCurrentCallState(CallData);
+
+			if(ch == 'I') nWait++;
+			if((ch == 'C')||(ch == 'P')||(ch == 'M'))
+			{
+				nConnected++;
+				if(CallData->nCallFaxPage)
+				{
+					if(CallData->nCallFaxPage > 9)
+					{
+						ch = (CallData->nCallFaxPage % 10) +'0';
+					}
+					else
+					{
+						ch = CallData->nCallFaxPage +'0';
+					}
+				}
+			}
+
+			cBuffer[k] = ch;
+			cBuffer[++k] = 0;
+
+			if(CALLTYPE == IPCALLS) 
+			{
+				if( ((j+1)%SIPNUMCALLSPERDSP) == 0 )
+				{
+					if(k<65)
+					{
+						acu_os_printf_at(1,9+(n++),"DSP[%d]: %s", x, cBuffer);
+					}
+					else
+					{
+						while( count <= k )
+						{
+							memset(cTempBuffer, 0, sizeof(cTempBuffer));
+							p = &cBuffer[count];
+							strncpy(cTempBuffer, p, 65);
+							count = count + 65;
+							acu_os_printf_at(1,9+(n++),"DSP[%d]: %s", x, cTempBuffer);																							
+						}						
+						count = 0;
+					}
+					x++;
+					k = 0;
+				}
+			}
+		}
+
+		connectRateTotal5Sec += portConnectRate5Sec[i];
+		connectRateTotal30Sec += portConnectRate30Sec[i];
+		connectRateTotal3Min += portConnectRate3Min[i];
+		if (CALLDIRECTION == OUTBOUND)
+		{
+			openoutRateTotal5Sec += portOpenoutRate5Sec[i];
+			openoutRateTotal30Sec += portOpenoutRate30Sec[i];
+			openoutRateTotal3Min += portOpenoutRate3Min[i];
+
+			populateCallRatesBuffer(portRatesBuffer, portConnectRate5Sec[i], portConnectRate30Sec[i], portConnectRate3Min[i], 
+			                        portOpenoutRate5Sec[i], portOpenoutRate30Sec[i], portOpenoutRate3Min[i]);
+		}
+		else
+			populateCallRatesBuffer(portRatesBuffer, portConnectRate5Sec[i], portConnectRate30Sec[i], portConnectRate3Min[i], 0.0, 0.0, 0.0);
+
+		if(CALLTYPE == TDMCALLS)
+			acu_os_printf_at(1,10+(++n),"PORT[%.2d]: %s %s", i, cBuffer, portRatesBuffer);
+	}
+
+	populateCallRatesBuffer(portRatesBuffer, connectRateTotal5Sec, connectRateTotal30Sec, connectRateTotal3Min, 
+			                openoutRateTotal5Sec, openoutRateTotal30Sec, openoutRateTotal3Min);
+
+	if(CALLTYPE == TDMCALLS)
+	{
+		acu_os_printf_at(1, 10+(++n), "TOTAL:");
+		acu_os_printf_at(12 + TDMNUMCALLSPERPORT, 10+(n++), "%s", portRatesBuffer);
+	}
+	else
+	{
+		acu_os_printf_at(1, n+10, "CALL EVENT RATES (EVENTS/SECOND)");
+		acu_os_printf_at(9, n+12, "5s     30s    3m");
+		// Length of each call rate line fixed at 21 characters
+		acu_os_nprintf_at(1, n+13, 29, "Connect %s", portRatesBuffer);
+		if (CALLDIRECTION == OUTBOUND)
+			acu_os_printf_at(1, 14+(n++), "Openout %s", portRatesBuffer + 21);
+
+		n += 5;
+	}
+
+	acu_os_printf_at(1,n+10,"Call Waiting: %4d  Call Active: %4d", nWait, nConnected);
+
+	StatisticsData.CurrentActiveCalls = nConnected;
+
+	if (CALLDIRECTION == OUTBOUND)
+	{
+		acu_os_printf_at(1, n+12, "Press Tab to cycle through the following:");
+		acu_os_printf_at(1, n+14, "TARGET OUTGOING CALL RATE: %6.2f/s    ", CALL_OUTGOING_RATE);
+		acu_os_printf_at(1, n+15, "INITIAL INTERCALL DELAY: %6dms         ", INTERCALL_DELAY);
+								  
+		n += 4;
+	}
+	
+	if (DISCONNECT)
+	{
+		acu_os_printf_at(1, n+12, "CALL DISCONNECT TIME: %8dms          ", DISCONNECT_TIME);
+	}
+
+	if (numGUIInputs > 0)
+	{
+		if (numGUIInputs > 1)
+			acu_os_printf_at(37, 10 + currentGUIInput + n, "<-"); // Indicate which input is selected
+
+		if (DISCONNECT)
+			n++;
+
+		if (currentGUIInput == GUI_CALL_RATE_OPTION)
+		{
+			acu_os_printf_at(1, n+13, "Press +/- to increment/decrement by 1   ");
+			acu_os_printf_at(1, n+14, "Press >/< to increment/decrement by 0.1 ");
+		}
+		else
+		{
+			acu_os_printf_at(1, n+13, "Press +/- to increment/decrement by 5000");
+			acu_os_printf_at(1, n+14, "Press >/< to increment/decrement by 1000");
+		}
+	} */
+}
+
+static void populateCallRatesBuffer(char* buff, double connRate5s, double connRate30s, double connRate3m, double ooRate5s, double ooRate30s, double ooRate3m)
+{
+	int charsWritten;
+
+	if (!first5SecsElapsed)
+	{
+		strcpy(buff, "-.--   -.--   -.--   ");
+		if (CALLDIRECTION == OUTBOUND)
+			strcat(buff, "-.--   -.--   -.--");
+	}
+	else if (!first30SecsElapsed)
+	{
+		charsWritten = sprintf(buff, "%-6.2f -.--   -.--   ", connRate5s);
+		if (CALLDIRECTION == OUTBOUND)
+			sprintf(buff + charsWritten, "%-6.2f -.--   -.--", ooRate5s);
+	}
+	else if (!first3MinsElapsed)
+	{
+		charsWritten = sprintf(buff, "%-6.2f %-6.2f -.--   ", connRate5s, connRate30s);
+		if (CALLDIRECTION == OUTBOUND)
+			sprintf(buff + charsWritten, "%-6.2f %-6.2f -.--", ooRate5s, ooRate30s);
+	}
+	else
+	{
+		charsWritten = sprintf(buff, "%-6.2f %-6.2f %-6.2f ", connRate5s, connRate30s, connRate3m);
+		if (CALLDIRECTION == OUTBOUND)
+			sprintf(buff + charsWritten, "%-6.2f %-6.2f %-6.2f", ooRate5s, ooRate30s, ooRate3m);
+	}
+}
+
+void showCallStatsPage()
+{
+/*	int				nFaxSuccess, nFaxFailed;
+	int				i, j, k, n = 0;
+	int				currErrCode, currLine, currColumn, currPos, currLineLength;
+	int				nOpenins, nOpenouts, nDets, nConnects, nDisconnects, nIdles, nOutRinging, nOutProceed, nCallCharge, nHolds, nAccepts;
+	int				displayOutProceed = 0;
+	static int		EnterOnce = 0;
+	static char		FaxErrorCodeStrings[NUM_ERROR_CODES][MAX_ERROR_STRING_LEN];
+	static int		FaxErrorCodesColumnWidths[FAX_ERR_CODES_PER_LINE];
+	static int		numLinesPerColumn;
+	CALL_DATA*		CallData;
+
+	nOpenins = nOpenouts = nOutRinging = nOutProceed = nCallCharge = nHolds = nAccepts = nFaxSuccess = nFaxFailed = nDets = 
+	nConnects = nDisconnects = nIdles = 0;
+
+	acu_os_printf_at(1, 5, "Press 'm' to change to command menu page");
+	acu_os_printf_at(1, 7, "CALL STATISTICS");
+
+	if (!EnterOnce)
+	{
+		if(SHOWERRCOUNTS)
+		{
+			numLinesPerColumn = (int)ceil((double)NUM_ERROR_CODES / (double)FAX_ERR_CODES_PER_LINE);
+			currLine = 0;
+			currColumn = 0;
+			memset(FaxErrorCodesColumnWidths, 0, FAX_ERR_CODES_PER_LINE * sizeof(int));
+			// Get the names of fax error codes for display purposes
+			for (currErrCode = 0; currErrCode < NUM_ERROR_CODES; currErrCode++)
+			{
+				strcpy(FaxErrorCodeStrings[currErrCode], smfax_error_to_text(kSMFaxDCNCNGFailed + currErrCode));
+				if (FaxErrorCodeStrings[currErrCode] == NULL)
+					strcpy(FaxErrorCodeStrings[currErrCode], "Unknown");
+
+				currLineLength = strlen(FaxErrorCodeStrings[currErrCode]);
+				if (currLineLength > FaxErrorCodesColumnWidths[currColumn])
+					FaxErrorCodesColumnWidths[currColumn] = currLineLength;
+
+				if (++currLine % numLinesPerColumn == 0)
+					currColumn++;
+			}
+		}
+
+		EnterOnce = 1;
+	}
+
+	for(i=istart; i<istop; i++)
+	{
+		for(j=jstart, k=0; j<jstop; j++)
+		{
+			if(CALLDIRECTION==OUTBOUND)
+			{
+				CallData		= &pPortData[i].pBChanDataOUT[j];
+				nOpenouts		+= CallData->nOpenouts;
+				nOutRinging		+= CallData->nOutRinging;
+				
+				// Only supported for Q.931 and ISUP
+				if (pPortData[i].sigSys == S_QSIG || pPortData[i].sigSys == S_ISUP)
+				{
+					nOutProceed			+= CallData->nOutProceed;
+					displayOutProceed	= 1;
+				}
+			}
+			else
+			{
+				CallData		= &pPortData[i].pBChanDataIN[j];
+				nOpenins		+= CallData->nOpenins;
+				nDets			+= CallData->nDets;
+				nAccepts		+= CallData->nAccepts;
+			}
+
+			nConnects		+= CallData->nConnects;
+			nDisconnects	+= CallData->nDisconnects;
+			nIdles			+= CallData->nIdles;
+			nHolds			+= CallData->nHolds;
+
+			if (CALLTYPE == TDMCALLS)
+				nCallCharge	+= CallData->nCallCharges;
+
+			if (RUNSPEECH && !strcmp(SPEECH_FUNCTION, "FAX"))
+			{
+				nFaxSuccess	+= CallData->nFaxSuccess;
+				nFaxFailed	+= CallData->nFaxFailed;
+			}
+		}
+	}
+
+	if (CALLDIRECTION==INBOUND)
+	{
+		acu_os_printf_at(1, 9+(n++), "EV_WAIT_FOR_INCOMING: %d", nOpenins);
+		acu_os_printf_at(1, 9+(n++), "EV_INCOMING_CALL_DET: %d", nDets);
+		acu_os_printf_at(1, 9+(n++), "EV_WAIT_FOR_ACCEPT: %d", nAccepts);
+	}
+	else
+	{
+		acu_os_printf_at(1, 9+(n++), "EV_WAIT_FOR_OUTGOING: %d", nOpenouts);
+		acu_os_printf_at(1, 9+(n++), "EV_OUTGOING_RINGING: %d", nOutRinging);
+		
+		if (displayOutProceed)
+			acu_os_printf_at(1, 9+(n++), "EV_OUTGOING_PROCEEDING: %d", nOutProceed);
+	}
+
+	acu_os_printf_at(1, 9+(n++), "EV_CONNECT: %d", nConnects);
+	acu_os_printf_at(1, 9+(n++), "EV_REMOTE_DISCONNECT: %d", nDisconnects);
+	acu_os_printf_at(1, 9+(n++), "EV_IDLE: %d", nIdles);
+	
+	if (CALLTYPE == TDMCALLS)
+		acu_os_printf_at(1, 9+(n++), "EV_CALL_CHARGE: %d", nCallCharge);
+
+	acu_os_printf_at(1, 9+(n++), "EV_HOLD: %d", nCallCharge);
+
+	if (CALLTYPE == IPCALLS && SIPUSEEXTENDEDSIP && SIPREGISTER)
+		acu_os_printf_at(1,9+(n++),"Registrations Succeeded: %d  Registrations Failed: %d", iRegSuccessCount, iRegFailCount);
+
+	if (RUNSPEECH && !strcmp(SPEECH_FUNCTION, "FAX"))
+	{
+		acu_os_printf_at(1,9+(n++),"Fax Success: %d  Fax Failed: %d", nFaxSuccess, nFaxFailed);
+
+		// Display fax error codes.  They are printed column by column and aligned for neatness.
+		if(SHOWERRCOUNTS && nFaxFailed > 0)
+		{
+			acu_os_printf_at(1,10+(n++),"Fax Error codes returned");
+			currLine = n + 10;
+			currColumn = 0;
+			currPos = 1;
+
+			for (currErrCode = 0; currErrCode < NUM_ERROR_CODES; currErrCode++, currLine++)
+			{
+				if(currErrCode && (currErrCode % numLinesPerColumn == 0))
+				{
+					currPos += FaxErrorCodesColumnWidths[currColumn] + 9;
+					currColumn++;
+					currLine = n + 10;
+				}
+
+				acu_os_printf_at(currPos, currLine, "%s:", FaxErrorCodeStrings[currErrCode]);
+				acu_os_printf_at(currPos + FaxErrorCodesColumnWidths[currColumn] + 2, currLine, "%d", FaxErrorCounters[currErrCode]);
+			}
+		}
+	}
+	else if (PlayUnderrunCount > 0)
+	{
+		acu_os_printf_at(1,9+n,"Playback Buffer Underruns: %d",PlayUnderrunCount);
+	}
+	else if (RecordOverrunCount > 0)
+	{
+		acu_os_printf_at(1,9+n,"Record Buffer Overruns: %d",RecordOverrunCount);
+	} */
+}
+
+void showCommandMenuPage()
+{
+ /*	acu_os_printf_at(1, 5, "COMMANDS:");
+	acu_os_printf_at(1, 7, "Quit commands (both the same if not using fax):");
+	acu_os_printf_at(1, 8, "k: Kill ongoing faxes immediately");
+	acu_os_printf_at(1, 9, "q: Wait for ongoing faxes to complete before termination");
+	acu_os_printf_at(1, 11, "Page commands:");
+	acu_os_printf_at(1, 12, "d: Switch to Channel Display page");
+	acu_os_printf_at(1, 13, "s: Switch to Call Statistics page");  */
+}
+
+char GetCurrentCallState(CALL_DATA* CallData)
+{
+/*	char c=0;
+
+	switch(CallData->nCallState)
+	{
+		case EV_WAIT_FOR_INCOMING:	c='i';	break;
+		case EV_INCOMING_CALL_DET:	c='D';	break;
+		case EV_REMOTE_DISCONNECT:	c='X';	break;
+		case EV_WAIT_FOR_ACCEPT:	c='A';	break;
+		case EV_CALL_CONNECTED: 	c='C';	break;
+		case EV_MEDIA_PROPOSE: 		c='P';	break;
+		case EV_MEDIA: 				c='M';	break;
+		case EV_WAIT_FOR_OUTGOING:	c='O';	break;
+		case EV_OUTGOING_RINGING:	c='R';	break;
+		case EV_IDLE:				c='-';	break;
+		case EV_DETAILS:			c='T';	break;
+		case EV_CALL_CHARGE:		c='$';	break;
+		case EV_HOLD:				c='H';	break;
+		case EV_EXTENDED:
+			switch (CallData->lExtCallState)
+			{
+				case EV_EXT_RAW_MSG:   c='#'; break;
+				case EV_EXT_DIVERSION: c='>'; break;
+				default: break;
+			}
+			break;
+		case -1:					c='.';	break;
+		default:					c='?';	break;
+	}
+       */
+	return 0;
+}
+
+
+void StatisticsLoggingThread (void *pVoid)
+{
+  /*	static FILE*			Stats_fp;
+	ACU_CHAR				StatsLogFileName[270];
+	ACU_CHAR				*timeline;
+	ACU_INT					ActiveModuleIndex;
+
+#ifdef WIN32
+	struct _timeb			timebuffer;
+#else
+	struct timeb			timebuffer;
+#endif
+
+	StatisticsData.CurrentActiveCalls=0;
+
+	sprintf(StatsLogFileName, "%s/stats.log", logDirName);
+	Stats_fp = fopen(StatsLogFileName, "w+");
+
+	fprintf(Stats_fp, "time\tactivecalls\t\n");
+
+	if (Stats_fp != NULL) {
+		while(1) {	
+			acu_os_sleep(1000);
+
+			#ifdef WIN32
+			_ftime( &timebuffer );
+			#else
+			ftime( &timebuffer );
+			#endif
+
+			timeline = ctime( & ( timebuffer.time ) );
+
+			fprintf(Stats_fp, "[%.8s]\t", timeline+11 );
+			fprintf(Stats_fp, "%d\t", StatisticsData.CurrentActiveCalls );
+			
+			if (RUN_DSPMONITORING) {
+				for(ActiveModuleIndex = USEDSPFIRST; ActiveModuleIndex <= USEDSPLAST; ActiveModuleIndex++) {
+					fprintf(Stats_fp, "%d\t", StatisticsData.CurrentDSPLoad[ActiveModuleIndex]);
+				}
+			}
+
+			fprintf(Stats_fp, "\n");
+
+			fflush(Stats_fp);
+
+			if (iExit) {
+				fclose(Stats_fp);
+				break;
+			}
+		}
+	}
+	else
+	{
+		LogPrint(LOG_ERROR, "FAILED TO OPEN stats.log");
+	}   */
+}

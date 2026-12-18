@@ -1,0 +1,25 @@
+#include <iostream.h>
+#include <list>
+#include <limits>
+#include <String.h>
+
+int main() {
+	list<string> name_list;
+	int count;
+	string name;
+	std::cout << "Enter number of names: ";
+	std::cin >> count;
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	for(int i = 0; i < count; ++i) {
+		getline(cin, name);
+		name_list.push_back(name);
+	}
+	std::cout << "name list." << std::endl;
+    for(list<string>::iterator it = name_list.begin(); it != name_list.end(); ++it) {
+		getline(cin, name);
+		name_list.push_back(name);
+	}
+	getchar();
+	return 0;
+}
+

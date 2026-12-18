@@ -1,0 +1,11 @@
+#include <iostream>
+
+
+struct node {
+	char str[10] = "Anjani";
+	int x = 15;
+};
+
+int main() {
+
+}

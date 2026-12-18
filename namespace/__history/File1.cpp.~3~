@@ -1,0 +1,8 @@
+#include <iostream>
+#include "File2.cpp"
+
+using namespace mySpace;
+int main() {
+	std::cout << "C++ Builder" << std::endl;
+	return 0;
+}

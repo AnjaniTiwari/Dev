@@ -1,0 +1,20 @@
+#include <iostream.h>
+
+//Abstract Class
+class Shape {
+	public :
+		void virtual area(int l, int b) = 0; //pure virtual function
+};
+
+class Triangle : public Shape {
+	public :
+		void area(int l, int b) {
+            cout << "Area of triangle : " << l*b;
+		}
+};
+int main() {
+	Triangle t1;
+	t1.area(5, 2);
+	getchar();
+	return 0;
+}

@@ -1,0 +1,6 @@
+
+ Start Length Name Class
+ 0001:00401000 000002D9AH _TEXT                  CODE
+ 0002:00404000 0000008C4H _DATA                  DATA
+ 0003:004048C4 00000010CH _BSS                   BSS
+ 0004:00000000 00000009CH _TLS                   TLS

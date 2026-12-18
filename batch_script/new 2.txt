@@ -1,0 +1,2 @@
+"D:\AnjaniTiwari\dev\batch_script\launch_cpp_builder.bat"
+"D:\Delphi\CodeGear2009\RAD Studio\6.0\bin\bds.exe"

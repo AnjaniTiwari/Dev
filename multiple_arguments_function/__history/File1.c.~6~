@@ -1,0 +1,17 @@
+#include <stdio.h>
+#include <stdarg.h>
+
+enum Type { INT, CHAR, FLOAT };
+
+void printMix(int num, ...) {
+    int i;
+	va_list args;
+	va_start(args, num);
+
+	for()
+}
+
+int main() {
+
+	return 0;
+}

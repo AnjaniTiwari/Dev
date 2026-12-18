@@ -1,0 +1,224 @@
+
+ Start Length Name Class
+ 0001:00401000 000000790H _TEXT                  CODE
+ 0002:00402000 000000224H _DATA                  DATA
+ 0003:00402224 000000010H _BSS                   BSS
+ 0004:00000000 00000009CH _TLS                   TLS
+
+
+Detailed map of segments
+ 0001:00000018 0000014F C=CODE    S=_TEXT    G=(none)   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\C0X32.OBJ ACBP=A9
+ 0001:00000167 00000435 C=CODE    S=_TEXT    G=(none)   M=D:\ANJANITIWARI\DEV\CHAR_REMOVE\DEBUG\FILE2.OBJ ACBP=A9
+ 0001:0000059C 00000001 C=CODE    S=_TEXT    G=(none)   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|crtlst_i ACBP=A9
+ 0001:000005A0 00000001 C=CODE    S=_TEXT    G=(none)   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|crtlst_l ACBP=A9
+ 0001:000005A4 000000A3 C=CODE    S=_TEXT    G=(none)   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xxv ACBP=A9
+ 0001:00000648 00000070 C=CODE    S=_TEXT    G=(none)   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xxa ACBP=A9
+ 0001:000006B8 00000026 C=CODE    S=_TEXT    G=(none)   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|setargv2 ACBP=A9
+ 0002:00000000 000000A8 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\C0X32.OBJ ACBP=A9
+ 0002:000000A8 000000AC C=DATA    S=_DATA    G=DGROUP   M=D:\ANJANITIWARI\DEV\CHAR_REMOVE\DEBUG\FILE2.OBJ ACBP=A9
+ 0002:00000154 000000C8 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xxv ACBP=A9
+ 0002:00000204 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xx_w ACBP=A9
+ 0002:00000208 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|fmode ACBP=A9
+ 0002:0000020C 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|cfinfo ACBP=A9
+ 0002:00000210 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xinitcvt ACBP=A9
+ 0002:00000214 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|setargv2 ACBP=A9
+ 0002:00000218 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|wildptr ACBP=A9
+ 0002:0000021C 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|wwildptr ACBP=A9
+ 0002:00000220 00000004 C=DATA    S=_DATA    G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xsetenvp ACBP=A9
+ 0003:00000000 00000008 C=BSS     S=_BSS     G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xxv ACBP=A9
+ 0003:00000008 00000008 C=BSS     S=_BSS     G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|setargv2 ACBP=A9
+ 0004:00000000 0000009C C=TLS     S=_TLS     G=DGROUP   M=D:\DELPHI\CODEGEAR2009\RAD STUDIO\6.0\LIB\CW32I.LIB|xxv ACBP=A9
+
+ Address Publics by Name
+
+ 0003:00000000  B197_2
+ 0003:00000008  B219_2
+ 0001:0000059C  C181_0
+ 0001:000005A0  C185_0
+ 0001:000005A4  C197_0
+ 0001:000005A4  C197_4
+ 0001:00000648  C199_0
+ 0001:00000018  C1_0
+ 0001:000006B8  C219_0
+ 0001:000006B8  C219_3
+ 0001:000006D8  C219_4
+ 0002:00000154  D197_1
+ 0002:00000000  D1_1
+ 0002:00000204  D201_0
+ 0002:00000208  D203_0
+ 0002:0000020C  D205_0
+ 0002:00000210  D213_0
+ 0002:00000214  D219_1
+ 0002:00000218  D221_0
+ 0002:0000021C  D223_0
+ 0002:00000220  D227_0
+ 0002:000000A8  D2_1
+ 0001:00000158  Sysinit::__linkproc__ __fastcall GetTls()
+ 0004:00000000  T197_3
+ 0003:00000000  __DestructorCountPtr
+ 0001:000005D0  __ExceptInit
+ 0002:000001F0  __ExceptVarsSize
+ 0001:0000068F  __ExceptionHandler
+ 0001:00000681  __ExitExceptBlock
+ 0001:00000071  __GetExceptDLLinfo
+ 0001:00000620  __GetExceptDLLinfoInternal
+ 0001:00000648  __InitExceptBlockLDTC
+ 0002:000000A0  __PackageInfoTable
+ 0002:0000008F  __TLS_index
+ 0002:00000093  __TLS_index4
+ 0002:0000009C  ___CPPdebugHook
+ 0002:0000009C  ___CPPdebugHook_segment
+ 0002:00000154  ___CPPexceptionList
+ 0001:000005A0  ___CRTL_VCLLIB_Linkage
+ 0001:0000059C  ___CRTL_VCL_Init
+ 0002:00000170  ___ExceptStaticXbuff
+ 0001:00000158  ___System__GetTls
+ 0003:00000008  ___dll_argc
+ 0003:0000000C  ___dll_argv
+ 0002:00000158  ___exceptFlags
+ 0002:0000016C  ___exceptMemAllocVars
+ 0002:00000168  ___exceptStaticBuffP
+ 0002:00000081  ___isDLL
+ 0002:00000048  ___isGUI
+ 0002:00000080  ___isVCLPackage
+ 0002:00000164  ___throwExceptionName
+ 0002:0000015C  ___throwFileName
+ 0002:00000160  ___throwLineNumber
+ 0002:0000008E  ___useDynamicTLS
+ 0004:00000000  ___xxInfo
+ 0002:00000204  ___xxPersonality
+ 0001:00000018  __acrtused
+ 0002:00000218  __argv_expand_ptr
+ 0002:000000DC  __ectbl__ main(int, char * *)
+ 0002:00000128  __ectbl__ std::_String_val<char, std::allocator<char> >::_String_val<char, std::allocator<char> >(std::allocator<char>)
+ 0002:00000138  __ectbl__ std::allocator<char>::allocator<char>()
+ 0002:00000148  __ectbl__ std::allocator<char>::allocator<char>(const std::allocator<char>&)
+ 0002:00000110  __ectbl__ std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0002:0000020C  __fileinfo
+ 0002:00000208  __fmode
+ 0001:0000007E  __getHInstance
+ 0002:00000097  __hInstance
+ 0001:00000076  __isDLL
+ 0002:000000BC  __odtbl__ main(int, char * *)
+ 0002:00000100  __odtbl__ std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0002:00000214  __setargv__
+ 0002:00000220  __setenvp__
+ 0002:00000134  __thrwl__ std::allocator<char>::allocator<char>()
+ 0002:00000144  __thrwl__ std::allocator<char>::allocator<char>(const std::allocator<char>&)
+ 0001:00000574  __tpdsc__ std::_Container_base
+ 0001:0000052C  __tpdsc__ std::_String_base
+ 0001:000004C8  __tpdsc__ std::_String_val<char, std::allocator<char> >
+ 0001:000002B4  __tpdsc__ std::basic_string<char, std::char_traits<char>, std::allocator<char> >
+ 0001:00000408  __tpdsc__ std::basic_string<char, std::char_traits<char>, std::allocator<char> > *
+ 0002:00000210  __turboFloat
+ 0002:0000021C  __wargv_expand_ptr
+ 0001:000001C4  _main
+ 0001:00000168  remove_char(char *, char)
+ 0001:00000344  std::_String_val<char, std::allocator<char> >::_String_val<char, std::allocator<char> >(std::allocator<char>)
+ 0001:00000378  std::allocator<char>::allocator<char>()
+ 0001:00000424  std::allocator<char>::allocator<char>(const std::allocator<char>&)
+ 0001:00000460  std::allocator<char>::deallocate(char *, unsigned int)
+ 0001:00000470  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Eos(unsigned int)
+ 0001:0000049C  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Myptr()
+ 0001:0000039C  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Tidy(bool, unsigned int)
+ 0001:0000023C  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0001:00000288  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0001:000004B8  std::char_traits<char>::assign(char&, const char&)
+ 0001:00000448  std::char_traits<char>::copy(char *, const char *, unsigned int)
+
+ Address Publics by Value
+
+ 0001:00000018  C1_0
+ 0001:00000018  __acrtused
+ 0001:00000071  __GetExceptDLLinfo
+ 0001:00000076  __isDLL
+ 0001:0000007E  __getHInstance
+ 0001:00000158  ___System__GetTls
+ 0001:00000158  Sysinit::__linkproc__ __fastcall GetTls()
+ 0001:00000168  remove_char(char *, char)
+ 0001:000001C4  _main
+ 0001:0000023C  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0001:00000288  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0001:000002B4  __tpdsc__ std::basic_string<char, std::char_traits<char>, std::allocator<char> >
+ 0001:00000344  std::_String_val<char, std::allocator<char> >::_String_val<char, std::allocator<char> >(std::allocator<char>)
+ 0001:00000378  std::allocator<char>::allocator<char>()
+ 0001:0000039C  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Tidy(bool, unsigned int)
+ 0001:00000408  __tpdsc__ std::basic_string<char, std::char_traits<char>, std::allocator<char> > *
+ 0001:00000424  std::allocator<char>::allocator<char>(const std::allocator<char>&)
+ 0001:00000448  std::char_traits<char>::copy(char *, const char *, unsigned int)
+ 0001:00000460  std::allocator<char>::deallocate(char *, unsigned int)
+ 0001:00000470  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Eos(unsigned int)
+ 0001:0000049C  std::basic_string<char, std::char_traits<char>, std::allocator<char> >::_Myptr()
+ 0001:000004B8  std::char_traits<char>::assign(char&, const char&)
+ 0001:000004C8  __tpdsc__ std::_String_val<char, std::allocator<char> >
+ 0001:0000052C  __tpdsc__ std::_String_base
+ 0001:00000574  __tpdsc__ std::_Container_base
+ 0001:0000059C  ___CRTL_VCL_Init
+ 0001:0000059C  C181_0
+ 0001:000005A0  ___CRTL_VCLLIB_Linkage
+ 0001:000005A0  C185_0
+ 0001:000005A4  C197_4
+ 0001:000005A4  C197_0
+ 0001:000005D0  __ExceptInit
+ 0001:00000620  __GetExceptDLLinfoInternal
+ 0001:00000648  __InitExceptBlockLDTC
+ 0001:00000648  C199_0
+ 0001:00000681  __ExitExceptBlock
+ 0001:0000068F  __ExceptionHandler
+ 0001:000006B8  C219_0
+ 0001:000006B8  C219_3
+ 0001:000006D8  C219_4
+ 0002:00000000  D1_1
+ 0002:00000048  ___isGUI
+ 0002:00000080  ___isVCLPackage
+ 0002:00000081  ___isDLL
+ 0002:0000008E  ___useDynamicTLS
+ 0002:0000008F  __TLS_index
+ 0002:00000093  __TLS_index4
+ 0002:00000097  __hInstance
+ 0002:0000009C  ___CPPdebugHook
+ 0002:0000009C  ___CPPdebugHook_segment
+ 0002:000000A0  __PackageInfoTable
+ 0002:000000A8  D2_1
+ 0002:000000BC  __odtbl__ main(int, char * *)
+ 0002:000000DC  __ectbl__ main(int, char * *)
+ 0002:00000100  __odtbl__ std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0002:00000110  __ectbl__ std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char, std::char_traits<char>, std::allocator<char> >()
+ 0002:00000128  __ectbl__ std::_String_val<char, std::allocator<char> >::_String_val<char, std::allocator<char> >(std::allocator<char>)
+ 0002:00000134  __thrwl__ std::allocator<char>::allocator<char>()
+ 0002:00000138  __ectbl__ std::allocator<char>::allocator<char>()
+ 0002:00000144  __thrwl__ std::allocator<char>::allocator<char>(const std::allocator<char>&)
+ 0002:00000148  __ectbl__ std::allocator<char>::allocator<char>(const std::allocator<char>&)
+ 0002:00000154  D197_1
+ 0002:00000154  ___CPPexceptionList
+ 0002:00000158  ___exceptFlags
+ 0002:0000015C  ___throwFileName
+ 0002:00000160  ___throwLineNumber
+ 0002:00000164  ___throwExceptionName
+ 0002:00000168  ___exceptStaticBuffP
+ 0002:0000016C  ___exceptMemAllocVars
+ 0002:00000170  ___ExceptStaticXbuff
+ 0002:000001F0  __ExceptVarsSize
+ 0002:00000204  ___xxPersonality
+ 0002:00000204  D201_0
+ 0002:00000208  D203_0
+ 0002:00000208  __fmode
+ 0002:0000020C  __fileinfo
+ 0002:0000020C  D205_0
+ 0002:00000210  D213_0
+ 0002:00000210  __turboFloat
+ 0002:00000214  __setargv__
+ 0002:00000214  D219_1
+ 0002:00000218  D221_0
+ 0002:00000218  __argv_expand_ptr
+ 0002:0000021C  __wargv_expand_ptr
+ 0002:0000021C  D223_0
+ 0002:00000220  D227_0
+ 0002:00000220  __setenvp__
+ 0003:00000000  B197_2
+ 0003:00000000  __DestructorCountPtr
+ 0003:00000008  ___dll_argc
+ 0003:00000008  B219_2
+ 0003:0000000C  ___dll_argv
+ 0004:00000000  ___xxInfo
+ 0004:00000000  T197_3

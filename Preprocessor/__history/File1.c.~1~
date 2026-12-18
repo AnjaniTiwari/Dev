@@ -1,0 +1,12 @@
+#include <stdio.h>
+
+#define debug
+
+int main() {
+	#if debug
+		printf("Debug mode on.\n");
+	#else
+		printf("Debug mode off.\n");
+	#endif
+	return 0;
+}

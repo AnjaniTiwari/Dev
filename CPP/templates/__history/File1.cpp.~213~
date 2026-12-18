@@ -1,0 +1,23 @@
+#include <iostream.h>
+#include <vector>
+#include <limits>
+int main() {
+	vector<int> v;
+	int count, value;
+	std::cout << "How many value you want to enter: ";
+	std::cin >> count;
+	for(int i = 0 ; i < count; ++i) {
+		std::cout << "Enter value: ";
+		std::cin >> value;
+		v.push_back(value);
+	}
+	std::cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	std::cout << "All values: ";
+
+	for(vector<int>::iterator p = v.begin(); p != v.end(); ++p) {
+		cout << *p << " ";
+	}
+	v.clear();
+	getchar();
+	return 0;
+}

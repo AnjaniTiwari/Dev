@@ -1,0 +1,45 @@
+//---------------------------------------------------------------------------
+
+#include <vcl.h>
+#pragma hdrstop
+
+#include "Unit1.h"
+#include <process.h>
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TForm1 *Form1;
+//---------------------------------------------------------------------------
+__fastcall TForm1::TForm1(TComponent* Owner)
+	: TForm(Owner)
+{
+}
+//---------------------------------------------------------------------------
+int value;
+
+void value_add() {
+	++value;
+}
+
+void run1( void *lpParam ) {
+	for(int i = 0; i < 10; i++) {
+		Form1->Memo1->Lines->Add(IntToStr(value));
+		Sleep(100);
+		value_add();
+	}
+}
+
+void run2( void *lpParam ) {
+	for(int i = 0; i < 10; i++) {
+		Form1->Memo1->Lines->Add(IntToStr(value));
+        Sleep(100);
+		value_add();
+	}
+}
+
+void __fastcall TForm1::FormCreate(TObject *Sender)
+{
+	_beginthread(&run1,0,0);
+	_beginthread(&run2,0,0);
+}
+//---------------------------------------------------------------------------

@@ -1,0 +1,70 @@
+//---------------------------------------------------------------------------
+
+#include <vcl.h>
+#pragma hdrstop
+#include <stdio.h>
+#include "Unit4.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TForm4 *Form4;
+//---------------------------------------------------------------------------
+__fastcall TForm4::TForm4(TComponent* Owner)
+	: TForm(Owner)
+{
+}
+typedef struct etsi_frame {
+	struct etsi_frame *pre;
+	unsigned char tag;
+	unsigned int len;
+	unsigned char* data;
+	struct etsi_frame *next;
+
+}frame;
+
+void set_frame(frame** packet, unsigned char tag, unsigned int len,
+				unsigned char* data) {
+
+	(*packet)->tag = tag;
+	(*packet)->len = len;
+	(*packet)->data = data;
+}
+
+void convert_etsi(char* rtp, int len, char dir, int i) {
+	char* rtp_data = NULL;
+	if(rtp[0] == '\x45') {
+		if(new_x2[i].etsi_conf_total > 0) {
+			frame* packet = (frame*)calloc(1, sizeof(frame));
+			frame** temp = NULL;
+			for(int j = 0; j < new_x2[pos].etsi_conf_total; j++) {
+				unsigned char val;
+				if(dir == 1)
+					val = (char)0x01;
+				else
+                	val = (char)0x02;
+				set_frame(&packet, 0x82, 0x01, val);
+
+				packet-
+				if(len < 128) {
+					packet->tag = (char)0x81;
+					packet->len = len;
+					packet->data = rtp;
+				}
+
+
+
+			}
+		}
+	}
+
+}
+
+//---------------------------------------------------------------------------
+void __fastcall TForm4::FormCreate(TObject *Sender)
+{
+	int len = 0xff;
+	unsigned char arr[10] = {0x0100};
+	unsigned char tag = (char)len;
+	sprintf(arr, "%c", len);
+}
+//---------------------------------------------------------------------------

@@ -1,0 +1,209 @@
+//---------------------------------------------------------------------------
+
+#include <vcl.h>
+#pragma hdrstop
+#include <stdio.h>
+#include "Unit4.h"
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.dfm"
+TForm4 *Form4;
+//---------------------------------------------------------------------------
+__fastcall TForm4::TForm4(TComponent* Owner)
+	: TForm(Owner)
+{
+}
+
+//void send_etsiNew(char *rtp, int len, char dir, int pos) {
+//	AnsiString 	liid = "", tempstr = "", vtemp3="", rdata="", sdpInfo="",
+//				set_two="", set_three="", sdttm="", nstrip="", date="",
+//				callid="", seq="", set_SDP="", n_data="", tarno="", strip="",
+//				strlnth="", strcount="", set_five="", set_a3="", set_ip ="",
+//				timestamp="", ncount="", ddd1="", target_num="", strport="",
+//				set_one="";
+//
+//	int  		count=0, nlen=0, ip1, ip2, ip3, ip4, t1, t2, t3, t4, cin_no=0,
+//				mu_pos=0, d_pos=0, tcpresult = 0, tlen = 0, cin = 0;
+//
+//	char		Buf2[500] = {'\0'} , r_data[500] = {'\0'}, temp;
+//
+//	DWORD 		written;
+//	unsigned short int hex_len = 2;
+//
+//
+//	try {
+//
+//	strip= mediaip;
+//	cin = StrToInt(new_x2[pos].call_id);
+//
+//	if(rtp[0]=='\x45') {
+//		if(new_x2[pos].etsi_conf_total>0) {
+//			for(int j=0; j<new_x2[pos].etsi_conf_total; j++) {
+//				memcpy(&r_data[0],&rtp[0],len);
+//				//	len = len-28;
+//				memset(Buf2, 0, sizeof(Buf2));
+//				nlen = 0;
+//				set_one="",set_two="",set_five = "",target_num="",callid="",
+//				tarno="",set_ip="",set_a3="";
+//				liid = new_x2[pos].etsi_liid_nos[j];
+//				tarno.sprintf("%s",liid);
+//				//if (debug)
+//				//	WriteLog("etsiTCP SendBuf1 " + IntToStr(cin)+ " " + IntToStr(wrtiepkt)+ " " + IntToStr(readpkt));
+//				date = GetDTTM_etsi();
+//				if (len <128)     //128
+//					set_one= "81"+IntToHex((len),2);
+//				else if (len < 255)  //255
+//					set_one= "8181"+IntToHex((len),2);
+//				else
+//					set_one= "8182"+IntToHex((len),4);
+//
+//					if(dir == 1)
+//						set_two ="820101";//A3820013A0820009800100810101820100810108870102";
+//					else
+//						set_two ="820102";//A3820013A0820009800101810102820100810108870102";
+//
+//                    len+=6;
+//
+//					set_five = "800405050602";  //05050602  etsi-5        //800405060402   etsi-6 before
+////					set_one = set_five + set_one + set_two;
+//                    set_one = set_five + set_one; //change
+//					if ((set_one.Length()+len) <256)     //128
+//						set_one= "AC"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//					else if ((set_one.Length()+len) < 510)  //255
+//						set_one= "AC81"+IntToHex(((set_one.Length()+len)/ 2),2)+set_one;
+//					else
+//						set_one= "AC82"+IntToHex(((set_one.Length()+len)/ 2),4)+set_one;
+//
+//					if (set_one.Length() <256)     //128
+//						set_one= "A2"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//					else if (set_one.Length() < 510)  //255
+//						set_one= "A281"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//					else
+//						set_one= "A282"+IntToHex((set_one.Length()/ 2),4)+set_one;
+//
+//					if(dir == 1)
+//						set_one.Insert("800100", 1);
+//					else
+//						set_one.Insert("800101", 1);
+//
+//				 if (set_one.Length() <256)     //128
+//					set_one= "30"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//				 else if (set_one.Length() < 510)  //255
+//					set_one= "3081"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//				 else
+//					set_one= "3082"+IntToHex((set_one.Length()/ 2),4)+set_one;
+//
+//				if (set_one.Length() <256)     //128
+//					set_one= "A1"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//				else if (set_one.Length() < 510)  //255
+//					set_one= "A181"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//				else
+//					set_one= "A182"+IntToHex((set_one.Length()/ 2),4)+set_one;
+//
+//				if (set_one.Length() <256)     //128
+//					set_one= "A2"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//				else if (set_one.Length() < 510)  //255
+//					set_one= "A281"+IntToHex((set_one.Length()/ 2),2)+set_one;
+//				else
+//					set_one= "A282"+IntToHex((set_one.Length()/ 2),4)+set_one;
+//
+//					cin_no=cin;
+//
+//
+//			target_num = StringToHex(tarno.c_str(),tarno.Length());
+//			callid = IntToHex(cin_no,8);
+//
+//			sdttm = StringToHex(date.c_str(),date.Length());
+//		 //	nstrip = strToHex((unsigned char*)strip.c_str(),strip.Length());
+//
+//			//set_ip = "80043939393981"+IntToHex((nstrip.Length()/2),2) + nstrip;
+//
+//			set_ip = "800439393939";
+//
+//			set_a3 = "A082"+IntToHex((set_ip.Length()/ 2),4)+set_ip+"81"+IntToHex((callid.Length()/2),2) + callid;
+//
+//			set_a3 = "A382"+IntToHex((set_a3.Length()/ 2),4)+set_a3;
+//
+//			if(dir == 1)
+//			{
+//					count = new_x2[pos].etsi_frmcount;
+//					new_x2[pos].etsi_frmcount++;
+//			}
+//			else
+//			{
+//				 count = new_x2[pos].etsi_tocount;
+//				 new_x2[pos].etsi_tocount++;
+//			}
+//
+//			ncount = IntToHex(count , 2);
+//
+//			if(ncount.Length() & 1)
+//            	ncount.Insert("0",1);
+//
+//			if( (ncount.SubString(1,1)=="8")||
+//				(ncount.SubString(1,1)=="9")||
+//				(ncount.SubString(1,1)=="A")||
+//				(ncount.SubString(1,1)=="B")||
+//				(ncount.SubString(1,1)=="C")||
+//				(ncount.SubString(1,1)=="D")||
+//				(ncount.SubString(1,1)=="E")||
+//				(ncount.SubString(1,1)=="F") )  {
+//
+//					ncount.Insert("00", 1);
+//			}
+//
+//
+//			ncount = "84"+IntToHex((ncount.Length()/ 2),2)+ncount;
+//
+//
+//			set_a3 =set_a3 +ncount+"85"+ IntToHex((sdttm.Length()/ 2),2)+sdttm+"880102";
+//			target_num = StringToHex(tarno.c_str(),tarno.Length());
+//
+//			set_a3= "81"+ IntToHex((target_num.Length() / 2),2)  + target_num + set_a3;
+//
+//
+////			set_a3= "80070400020205010E"+ set_a3;
+//			set_a3.Insert("80070400020205010E", 1);
+//
+//			set_a3= "A182"+IntToHex((set_a3.Length()/ 2),4)+set_a3;
+//
+//			if((set_a3.Length()+set_one.Length())< 256)    //128
+//			{
+//				set_a3="30"+ IntToHex(((set_a3.Length()+set_one.Length()) / 2),2)+set_a3+set_one;
+//			}
+//			else if ((set_a3.Length()+set_one.Length())< 510) {   //256
+//			 set_a3="3081"+ IntToHex(((set_a3.Length()+set_one.Length()) / 2),2)+set_a3+set_one;
+//			}
+//			else{
+//			 set_a3="3082"+ IntToHex(((set_a3.Length()+set_one.Length()) / 2),4)+set_a3+set_one;
+//			}
+//
+//				int temp;
+//				set_a3 = hexToString(set_a3);
+//
+//				temp = set_a3.Length();
+//
+//				for(int k = 0; k < temp; k++) {
+//					Buf2[k]= set_a3[k+1];
+//					nlen++;
+//				}
+//					WriteFileEtsi(pos, j, Buf2, nlen);
+//			   }
+//			 }
+//
+//			   //	testcount++;
+//
+//		}//\x45
+//		} catch (Exception &e) {
+//			WriteLog(0, "Exception in send_etsiNew");
+//		}
+//}
+//---------------------------------------------------------------------------
+void __fastcall TForm4::FormCreate(TObject *Sender)
+{
+	int len = 0xff;
+	unsigned char arr[10] = {0x01, 0x00};
+	char tag = (char)len;
+	sprintf(arr, "%c", len);
+}
+//---------------------------------------------------------------------------

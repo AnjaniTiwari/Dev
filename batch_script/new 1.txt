@@ -1,0 +1,19 @@
+;D:\Delphilib\EurekaLog 6\Delphi5;
+D:\Delphilib\EurekaLog 6\Delphi11;
+D:\Delphilib\EurekaLog 6\CBuilder11;
+D:\Delphilib\EurekaLog 6\Delphi12;
+D:\Delphilib\EurekaLog 6\CBuilder12
+
+C:\Windows\system32;
+D:\Delphi\CodeGear2009\RAD Studio\6.0\bin;
+C:\Program Files\Git\cmd;
+C:\Program Files\aculab\v6\bin\amd64;
+C:\Program Files\aculab\v6\bin;
+C:\Users\Public\Documents\RAD Studio\12.0\Bpl;
+C:\Users\Public\Documents\RAD Studio\6.0\BPL
+
+;D:\Delphilib\EurekaLog 6\Delphi5;
+D:\Delphilib\EurekaLog 6\Delphi11;
+D:\Delphilib\EurekaLog 6\CBuilder11;
+D:\Delphilib\EurekaLog 6\Delphi12;
+D:\Delphilib\EurekaLog 6\CBuilder12

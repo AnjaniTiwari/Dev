@@ -1,0 +1,39 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{E5F5E466-AD5F-42F5-8DB5-1888161E67D4}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="Project5.cbproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="..\CharToBin\Project5.cbproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="Project5">
+			<MSBuild Projects="..\CharToBin\Project5.cbproj"/>
+		</Target>
+		<Target Name="Project5:Clean">
+			<MSBuild Targets="Clean" Projects="..\CharToBin\Project5.cbproj"/>
+		</Target>
+		<Target Name="Project5:Make">
+			<MSBuild Targets="Make" Projects="..\CharToBin\Project5.cbproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="Project5;Project5"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="Project5:Clean;Project5:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="Project5:Make;Project5:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>

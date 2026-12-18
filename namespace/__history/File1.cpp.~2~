@@ -1,0 +1,6 @@
+#include <iostream>
+#include "File2.cpp"
+int main() {
+	std::cout << "C++ Builder" << std::endl;
+	return 0;
+}

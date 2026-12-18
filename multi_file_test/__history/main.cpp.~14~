@@ -1,0 +1,7 @@
+#include "print.h"
+#include <Loggin.h>
+#include <conio.h>
+int main() {
+	print();
+	getch();
+}

@@ -1,0 +1,26 @@
+//---------------------------------------------------------------------------
+
+#pragma hdrstop
+
+#include <tchar.h>
+//---------------------------------------------------------------------------
+
+#pragma argsused
+int _tmain(int argc, _TCHAR* argv[])
+{
+	if(1) {
+    	GO:
+		std::cout << "if condition." << std::endl;
+	}
+	else {
+		GO:
+		std::cout << "if condition." << std::endl;
+	}
+
+	int n = 1;
+	while(n < 10) {
+    	goto GO;
+	}
+	return 0;
+}
+//---------------------------------------------------------------------------

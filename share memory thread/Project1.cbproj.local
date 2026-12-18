@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2024/10/03 12:30:04.029.cpp,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.cpp=D:\AnjaniTiwari\dev\temp\multi_threading_access_shared_memory.cpp</Transaction>
+    <Transaction>2024/10/03 12:30:04.029.h,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.h=D:\AnjaniTiwari\dev\temp\multi_threading_access_shared_memory.h</Transaction>
+    <Transaction>2024/10/03 12:30:04.029.dfm,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.dfm=D:\AnjaniTiwari\dev\temp\multi_threading_access_shared_memory.dfm</Transaction>
+    <Transaction>2024/10/03 12:30:10.479.cbproj,C:\Users\cprog\Documents\RAD Studio\Projects\Project1.cbproj=D:\AnjaniTiwari\dev\temp\Project1.cbproj</Transaction>
+  </Transactions>
+</BorlandProject>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2024/05/29 11:42:54.720.cpp,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.cpp=D:\AnjaniTiwari\dev\fix_EditorLineEnds\Fix_EditorLineEnds.cpp</Transaction>
+    <Transaction>2024/05/29 11:42:54.720.h,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.h=D:\AnjaniTiwari\dev\fix_EditorLineEnds\Fix_EditorLineEnds.h</Transaction>
+    <Transaction>2024/05/29 11:42:54.720.dfm,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.dfm=D:\AnjaniTiwari\dev\fix_EditorLineEnds\Fix_EditorLineEnds.dfm</Transaction>
+    <Transaction>2024/05/29 11:52:39.915.cbproj,C:\Users\cprog\Documents\RAD Studio\Projects\Project1.cbproj=D:\AnjaniTiwari\dev\fix_EditorLineEnds\FixEditorLineEnds.cbproj</Transaction>
+  </Transactions>
+</BorlandProject>

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2024/07/12 13:04:23.128.pas,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.pas=D:\AnjaniTiwari\dev\vcl_test\Unit1.pas</Transaction>
+    <Transaction>2024/07/12 13:04:23.128.dfm,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.dfm=D:\AnjaniTiwari\dev\vcl_test\Unit1.dfm</Transaction>
+    <Transaction>2024/07/12 13:04:25.157.dproj,C:\Users\cprog\Documents\RAD Studio\Projects\Project1.dproj=D:\AnjaniTiwari\dev\vcl_test\Project1.dproj</Transaction>
+  </Transactions>
+</BorlandProject>

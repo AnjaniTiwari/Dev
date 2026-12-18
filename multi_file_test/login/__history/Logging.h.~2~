@@ -1,0 +1,32 @@
+#ifndef _LOGGING_
+#define _LOGGING_
+
+#include <math.h>
+//#include "LoadTester.h"
+
+#define LOG_SYS   0x00,__FILE__,__LINE__
+#define LOG_ERROR 0x01,__FILE__,__LINE__
+#define LOG_INFO  0x02,__FILE__,__LINE__
+#define LOG_DEBUG 0x03,__FILE__,__LINE__
+
+#define LOGTYPE_OUTPUT 0
+#define LOGTYPE_TING   1
+#define LOGTYPE_CDR    2
+
+#define FAX_ERR_CODES_PER_LINE 2
+
+//extern int messageLoggedToStdOut;
+
+void UserInterfaceThread(void*);
+int  TingLogPrint(const char* format, va_list arglist);
+void LogPrint(int, const char*, int, char*, ...);
+
+void UpdateUI();
+void RotateLog(int*, FILE**, char*, int);
+
+void showChannelDisplayPage();
+void showCommandMenuPage();
+void showCallStatsPage();
+void StatisticsLoggingThread(void *);
+
+#endif

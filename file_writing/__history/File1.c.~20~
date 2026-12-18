@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <conio.h>
+#include <windows.h>
+
+int main() {
+	FILE* fp = fopen("D:\\cdr_jio\\test.txt","wb");
+    int i;
+	if(fp == NULL) {
+		printf("file not open.\n");
+		return 1;
+	}
+	else {
+		while(1) {
+			fputs("11111111111111111111111111111111111111111111111111111", fp);
+			fflush(fp);
+			Sleep(100);
+        }
+	}
+	fclose(fp);
+	return 0;
+}

@@ -1,0 +1,9 @@
+#include "print.h"
+#include <Logging.h>
+#include <conio.h>
+int main() {
+    int i = 5, j = 10;
+	print();
+	LogPrint(LOG_SYS, "CARD %d OPENED AS %d", i, );
+	getch();
+}

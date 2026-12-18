@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/07/24 18:42:36.188.cpp,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.cpp=D:\AnjaniTiwari\dev\multi_process_synchronization\Unit1.cpp</Transaction>
+    <Transaction>2025/07/24 18:42:36.188.h,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.h=D:\AnjaniTiwari\dev\multi_process_synchronization\Unit1.h</Transaction>
+    <Transaction>2025/07/24 18:42:36.188.dfm,C:\Users\cprog\Documents\RAD Studio\Projects\Unit1.dfm=D:\AnjaniTiwari\dev\multi_process_synchronization\Unit1.dfm</Transaction>
+    <Transaction>2025/07/24 18:42:40.237.cbproj,C:\Users\cprog\Documents\RAD Studio\Projects\Project1.cbproj=D:\AnjaniTiwari\dev\multi_process_synchronization\Project1.cbproj</Transaction>
+  </Transactions>
+</BorlandProject>

@@ -1,0 +1,4 @@
+#include <cstdio>
+void print(void) {
+	printf("print function.\n");
+}

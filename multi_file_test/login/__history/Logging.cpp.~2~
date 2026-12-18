@@ -1,0 +1,62 @@
+#include "Logging.h"
+
+static int			istart, istop, jstart, jstop, elapsedTime;
+static double		*portConnectRate5Sec, *portConnectRate30Sec, *portConnectRate3Min;
+static double		*portOpenoutRate5Sec, *portOpenoutRate30Sec, *portOpenoutRate3Min;
+static int			first5SecsElapsed, first30SecsElapsed, first3MinsElapsed;
+
+
+int TingLogPrint(const char* format, va_list arglist)
+{
+  /*	static int				EnterOnce2 = 0;
+	static int				EntryCounter=0;
+	static int				CurrLogFile=0;
+	static FILE*			fp2;
+	char					*timeline;
+	char					buffer [1024];
+	char					LogFileName[270];
+	char					*p;
+
+#ifdef WIN32
+	struct _timeb			timebuffer;
+#else
+	struct timeb			timebuffer;
+#endif
+
+	if(!EnterOnce2)
+	{
+		EnterOnce2 = 1;
+
+		sprintf(LogFileName, "%s/ting.log", logDirName);
+		fp2 = fopen(LogFileName, "w+");
+	}
+    
+	acu_os_lock_critical_section(LOG_CS);
+	if(format[0]=='@') 
+	{
+		if(ROTATELOGS && ++EntryCounter == ROTATEAFTERENTRIES)
+		{
+			RotateLog(&CurrLogFile, &fp2, LogFileName, LOGTYPE_TING);
+			EntryCounter=0;
+		}
+
+#ifdef WIN32
+		_ftime( &timebuffer );
+#else
+		ftime( &timebuffer );
+#endif
+		timeline = ctime( & ( timebuffer.time ) );
+		fprintf(fp2, "\n[%.8s.%hu] ", timeline+11, timebuffer.millitm );
+
+		vsprintf(buffer, format, arglist);
+		p=(strstr(buffer, ":")+1);
+		fprintf(fp2, p);
+	}
+	else
+		vfprintf(fp2, format, arglist);
+
+	acu_os_unlock_critical_section(LOG_CS);
+	 */
+	return 0;
+}
+

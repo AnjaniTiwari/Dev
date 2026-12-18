@@ -1,0 +1,99 @@
+#include "Logging.h"
+
+
+void LogPrint(int iLevel, char* File, int Line, char* format, ...)
+{
+/*#ifdef WIN32
+	struct _timeb			timebuffer;
+#else
+	struct timeb			timebuffer;
+#endif
+
+	char					*timeline;
+	char					LogFileName[270];
+	va_list					arglist;
+	char*					file;
+	static FILE*			fp;
+	static int				EnterOnce = 0;
+	static int				n=20;
+	static int				EntryCounter=0;
+	static int				CurrLogFile=0;
+
+	if(LOGTOFILE)
+	{
+		if(!EnterOnce)
+		{
+			sprintf(LogFileName, "%s/output.log", logDirName);
+			fp = fopen(LogFileName, "w+");
+
+			EnterOnce = 1;
+
+			acu_os_initialise_screen();
+			acu_os_clear_scr();
+		}	
+	}
+
+	if(iLevel <= LOGLEVEL)
+	{
+		acu_os_lock_critical_section(LOG_CS);
+		file = File + strlen(File);
+		while(((*file != '\\') && (*file != '/')) && (file > File))
+			file--;
+		
+#ifdef WIN32
+		_ftime( &timebuffer );
+		if ((*file == '\\') || (*file == '/'))
+			file++;
+#else
+		ftime( &timebuffer );
+#endif
+		timeline = ctime( & ( timebuffer.time ) );
+
+		va_start(arglist, format);
+
+		if(RUN_GUI)
+		{
+			if (iLevel < 2)
+			{
+				acu_os_set_cursor_pos(1,n++);
+				printf( "[%.8s.%hu]\t[%s:%d] \t", timeline+11, timebuffer.millitm, file, Line );
+				if(iLevel==1) printf("Error: ");
+				vprintf(format, arglist);						
+				printf("\n");
+				messageLoggedToStdOut = 1;
+			}
+		}
+		else
+		{
+			printf( "[%.8s.%hu]\t[%s:%d] \t", timeline+11, timebuffer.millitm, file, Line );
+			if(iLevel==1) printf("Error: ");
+			vprintf(format, arglist);
+			printf("\n");
+		}
+	
+		if(LOGTOFILE)
+		{
+			va_end(arglist);
+			va_start(arglist, format);
+
+			if(ROTATELOGS && ++EntryCounter == ROTATEAFTERENTRIES)
+			{
+				RotateLog(&CurrLogFile, &fp, LogFileName, LOGTYPE_OUTPUT);
+				EntryCounter=0;
+			}
+
+			fprintf(fp, "[%.8s.%hu]\t[%s:%d] \t", timeline+11, timebuffer.millitm, file, Line );
+
+			if(iLevel==1) fprintf(fp, "Error: ");
+			vfprintf(fp, format, arglist);
+			fprintf(fp, "\n");
+			fflush(fp);
+		}
+
+		va_end(arglist);
+		fflush(stdout);
+		acu_os_unlock_critical_section(LOG_CS);
+	} */
+
+}
+

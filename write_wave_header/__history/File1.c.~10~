@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <conio.h>
+
+
+
+
+int main() {
+	FILE *file = NULL;
+	file = fopen("sound.wav", "wb");
+	long c_pos = ftell(file);
+	fseek(file, 0, SEEK_END);
+	int f_size = ftell(file);
+	fseek(file, c_pos, SEEK_SET);
+	fwrite(&f_size, sizeof(f_size), 1, file);
+    return 0;
+}

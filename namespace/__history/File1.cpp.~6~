@@ -1,0 +1,9 @@
+#include <iostream.h>
+#include "File2.cpp"
+
+using namespace mySpace;
+int main() {
+	x = 10;
+	std::cout << add(5) << std::endl;
+	return 0;
+}
